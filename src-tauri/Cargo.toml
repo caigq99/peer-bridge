@@ -1,0 +1,61 @@
+[package]
+name = "peerbridge"
+version = "0.1.0"
+description = "PeerBridge - Secure P2P File Transfer"
+authors = ["PeerBridge Team"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "peerbridge_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+tauri-plugin-opener = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1.6", features = ["v4"] }
+log = "0.4"
+env_logger = "0.10"
+
+# P2P 和网络相关
+mdns = "3.0"
+mdns-sd = "0.11"
+# 使用较旧版本的 libp2p 以避免兼容性问题
+# libp2p = { version = "0.53", features = ["tcp", "mdns", "noise", "yamux", "gossipsub", "identify"] }
+# libp2p-swarm = "0.44"
+# libp2p-core = "0.41"
+futures = "0.3"
+async-std = "1.12"
+
+# 文件处理和加密
+sha2 = "0.10"
+rand = "0.8"
+aes-gcm = "0.10"
+base64 = "0.21"
+
+# 错误处理
+thiserror = "1.0"
+anyhow = "1.0"
+
+# NAT 穿透和公网连接
+stun = "0.8"  # STUN 协议实现
+igd-next = "0.16"  # UPnP 和 NAT-PMP 支持 (更现代的库)
+reqwest = { version = "0.11", features = ["json"] }  # HTTP 客户端（DDNS更新）
+
+[dev-dependencies]
+tempfile = "3.8"  # 测试用的临时文件
+
